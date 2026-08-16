@@ -1,9 +1,16 @@
 import './Footer.css'
 import logo from '../images/ieum-logo.png'
+import type { LegalDoc } from '../pages/LegalPage'
+import type { SupportPageType } from '../pages/SupportPage'
 
-const Footer = () => {
+interface FooterProps {
+  onNavigateLegal: (doc: LegalDoc) => void
+  onNavigateSupport: (page: SupportPageType) => void
+}
+
+const Footer = ({ onNavigateLegal, onNavigateSupport }: FooterProps) => {
   const currentYear = new Date().getFullYear()
-  
+
   return (
     <footer className="footer">
       <div className="footer__container">
@@ -16,39 +23,78 @@ const Footer = () => {
               Connecting people through meaningful meetups
             </p>
           </div>
-          
+
           <div className="footer__links">
             <div className="footer__column">
               <h4 className="footer__column-title">Product</h4>
               <ul className="footer__list">
                 <li><a href="#features">Features</a></li>
                 <li><a href="#screenshots">Screenshots</a></li>
-                <li><a href="#tech">Tech Stack</a></li>
+                {/* <li><a href="#tech">Tech Stack</a></li> */}
               </ul>
             </div>
-            
+
             <div className="footer__column">
               <h4 className="footer__column-title">Support</h4>
               <ul className="footer__list">
-                <li><a href="#">Help Center</a></li>
-                <li><a href="#">FAQ</a></li>
-                <li><a href="#">Contact Us</a></li>
+                <li>
+                  <a
+                    href="/help"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigateSupport('help')
+                    }}
+                  >
+                    Help Center
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/faq"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigateSupport('faq')
+                    }}
+                  >
+                    FAQ
+                  </a>
+                </li>
               </ul>
             </div>
-            
+
             <div className="footer__column">
               <h4 className="footer__column-title">Legal</h4>
               <ul className="footer__list">
-                <li><a href="#">Terms of Service</a></li>
-                <li><a href="#">Privacy Policy</a></li>
+                <li>
+                  <a
+                    href="/terms"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigateLegal('terms')
+                    }}
+                  >
+                    Terms of Service
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onNavigateLegal('privacy')
+                    }}
+                  >
+                    Privacy Policy
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
         </div>
-        
+
         <div className="footer__bottom">
           <p className="footer__copyright">
-            © {currentYear} IEUM. All rights reserved.
+            © {currentYear} ieum by 82inone LLC. All rights reserved.
           </p>
           <div className="footer__social">
             <a href="#" className="footer__social-link" aria-label="GitHub">

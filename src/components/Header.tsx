@@ -25,7 +25,7 @@ const Header = () => {
           <a href="#video" className="header__nav-link">Video</a>
           <a href="#features" className="header__nav-link">Features</a>
           <a href="#screenshots" className="header__nav-link">Screenshots</a>
-          <a href="#tech" className="header__nav-link">Tech Stack</a>
+          {/* <a href="#tech" className="header__nav-link">Tech Stack</a> */}
         </nav>
 
         <button 

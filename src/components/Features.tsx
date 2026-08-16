@@ -1,5 +1,4 @@
 import './Features.css'
-import partyImage from '../images/people-celebrating-party.jpg'
 
 const features = [
   {
@@ -37,12 +36,12 @@ const features = [
 const Features = () => {
   return (
     <section id="features" className="features section">
-      <div 
-        className="features__bg-image" 
-        style={{ backgroundImage: `url(${partyImage})` }}
-      />
-      <div className="features__bg-overlay" />
-      
+      <div className="features__bg-shapes" aria-hidden="true">
+        <div className="features__shape features__shape--1"></div>
+        <div className="features__shape features__shape--2"></div>
+        <div className="features__shape features__shape--3"></div>
+      </div>
+
       <div className="container features__content">
         <h2 className="section-title">Key Features</h2>
         <p className="section-subtitle">
